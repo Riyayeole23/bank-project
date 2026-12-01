@@ -346,7 +346,19 @@ class bank{
         cout << "Sender account not found! Try again." << endl;
     }
 }
-    
+void deleteAccount(){
+        int delete_acc;
+        cout<<"enter account number to delete"<<endl;
+        cin>>delete_acc;
+        for(int i=0; i<Accounts.size(); i++){
+            if(delete_acc==Accounts[i].getaccNumber()){
+                Accounts.erase(Accounts.begin()+i);
+                cout<<"account deleted successfully"<<endl;
+                return;
+            }
+        }
+                cout<<"account not found"<<endl;
+    }    
     
 
 
@@ -356,7 +368,7 @@ class bank{
     void bankMenu() {
         int choice;
         choice=0;
-        while(choice!=4){
+        while(choice!=5){
             cout<<"1.create new account"<<endl;
             cout<<"2.open existing account"<<endl;
             cout<<"3.transfer money"<<endl;
@@ -374,8 +386,10 @@ class bank{
                 case 3:
                 transferMoney();
                 break;
-                
                 case 4:
+                deleteAccount();
+                break;
+                case 5:
                 cout<<"thankyou!! visit again"<<endl;
                 break;
                 default:
